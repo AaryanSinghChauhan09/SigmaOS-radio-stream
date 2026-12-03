@@ -1,5 +1,5 @@
 //! SigmaOS-radio-stream — internet radio player model
-//! (Omarchy `radio.omarchy.org` / hypnotix parity).
+//! (SigmaOS `radio.sigmaos.org` / hypnotix parity).
 //!
 //! Station directory with genre search, favorites, now-playing ICY
 //! metadata extraction, and playback state. Pure logic — audio output

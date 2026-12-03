@@ -3,4 +3,4 @@ name = "SigmaOS-radio-stream"
 tier = 4
 description = "Internet radio streamer"
 contracts = ['radio-streamer', 'icecast-client', 'station-catalog']
-upstream_inspirations = ['https://github.com/omacom/radio.omarchy.org']
+upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/radio.sigmaos.org']
