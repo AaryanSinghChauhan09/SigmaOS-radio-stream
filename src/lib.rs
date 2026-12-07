@@ -64,7 +64,10 @@ pub struct RadioStreamer {
 
 impl RadioStreamer {
     pub fn new() -> Self {
-        Self { volume: 80, ..Default::default() }
+        Self {
+            volume: 80,
+            ..Default::default()
+        }
     }
 
     /// Full registration; use `add_station` for shorthand.
@@ -162,17 +165,19 @@ mod tests {
     #[test]
     fn test_radio_streamer_aaa() {
         let mut radio = RadioStreamer::new();
-        radio.add_station("Synthwave FM", "https://stream.synth.org/live", "Electronic");
+        radio.add_station(
+            "Synthwave FM",
+            "https://stream.synth.org/live",
+            "Electronic",
+        );
         assert!(radio.play("Synthwave FM"));
         assert!(radio.is_playing());
     }
 
     #[test]
     fn icy_metadata_parsing() {
-        let np = NowPlaying::parse_icy_meta(
-            "StreamTitle='Daft Punk - Get Lucky';StreamUrl='';",
-        )
-        .unwrap();
+        let np = NowPlaying::parse_icy_meta("StreamTitle='Daft Punk - Get Lucky';StreamUrl='';")
+            .unwrap();
         assert_eq!(np.artist.as_deref(), Some("Daft Punk"));
         assert_eq!(np.title, "Get Lucky");
         assert_eq!(np.display(), "Daft Punk - Get Lucky");
