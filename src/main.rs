@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-radio-stream CLI — internet radio station directory + player state.
 //!
 //! Commands: list, search, genre, add, remove, fav, play, stop, now,

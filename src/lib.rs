@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-radio-stream — internet radio player model
 //! (SigmaOS `radio.sigmaos.org` / hypnotix parity).
 //!
