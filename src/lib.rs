@@ -44,7 +44,7 @@ impl NowPlaying {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct RadioStation {
     pub title: String,
     pub stream_url: String,
@@ -138,6 +138,39 @@ impl RadioStreamer {
 
     pub fn is_playing(&self) -> bool {
         self.current_stream.is_some()
+    }
+
+    /// All stations (read-only view for listing/UI).
+    pub fn stations(&self) -> &[RadioStation] {
+        &self.stations
+    }
+
+    /// Remove a station by exact title. Returns true if removed.
+    pub fn remove(&mut self, title: &str) -> bool {
+        let before = self.stations.len();
+        self.stations.retain(|s| s.title != title);
+        self.stations.len() != before
+    }
+
+    /// Persist the station directory as JSON.
+    pub fn save(&self, path: &std::path::Path) -> Result<(), String> {
+        let json = serde_json::to_string_pretty(&self.stations).map_err(|e| e.to_string())?;
+        std::fs::write(path, json).map_err(|e| format!("{}: {e}", path.display()))
+    }
+
+    /// Load stations from a JSON file saved by [`Self::save`].
+    /// Missing file yields an empty directory.
+    pub fn load(path: &std::path::Path) -> Result<Self, String> {
+        if !path.is_file() {
+            return Ok(Self::new());
+        }
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let stations: Vec<RadioStation> =
+            serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        Ok(Self {
+            stations,
+            ..Default::default()
+        })
     }
 
     /// Feed an ICY metadata block from the stream.
