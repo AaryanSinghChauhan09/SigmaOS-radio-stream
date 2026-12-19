@@ -1,6 +1,6 @@
 ---
 name: sigmaos-radio-stream-maintenance
-description: Maintain SigmaOS-radio-stream (system): Internet radio streamer
+description: "Maintain SigmaOS-radio-stream (system): Internet radio streamer"
 ---
 
 # SigmaOS-radio-stream Maintenance & Parity Skill
