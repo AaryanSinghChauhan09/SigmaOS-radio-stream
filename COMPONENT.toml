@@ -5,5 +5,9 @@ description = "Internet radio streamer"
 contracts = ['radio-streamer', 'icecast-client', 'station-catalog']
 upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/radio.sigmaos.org']
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
