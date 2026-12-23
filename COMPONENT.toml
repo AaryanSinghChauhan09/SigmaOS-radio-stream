@@ -2,6 +2,7 @@
 name = "SigmaOS-radio-stream"
 tier = 4
 description = "Internet radio streamer"
+language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['radio-streamer', 'icecast-client', 'station-catalog']
 upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/radio.sigmaos.org']
@@ -12,3 +13,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
