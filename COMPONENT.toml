@@ -2,6 +2,7 @@
 name = "SigmaOS-radio-stream"
 tier = 4
 description = "Internet radio streamer"
+license = "GPL-3.0-or-later"
 contracts = ['radio-streamer', 'icecast-client', 'station-catalog']
 upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/radio.sigmaos.org']
 
