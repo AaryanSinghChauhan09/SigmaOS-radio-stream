@@ -5,7 +5,7 @@ description = "Internet radio streamer"
 language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['radio-streamer', 'icecast-client', 'station-catalog']
-upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/radio.sigmaos.org']
+upstream = ["https://github.com/AaryanSinghChauhan09/radio.sigmaos.org"]
 
 [contract]
 provides = []
